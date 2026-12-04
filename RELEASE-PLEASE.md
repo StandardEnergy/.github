@@ -41,9 +41,11 @@
 | --- | --- | --- |
 | `feat!:`, `fix(scope)!:`, 본문 `BREAKING CHANGE:` | MAJOR | 노출 |
 | `feat` | MINOR | 노출 (새 기능) |
-| `fix`, `perf`, `revert`, `refactor`, `build` | PATCH | 노출 |
+| `fix`, `perf`, `change`, `revert`, `refactor`, `build` | PATCH | 노출 |
 | `docs`, `ci`, `chore`, `test`, `style` | 없음 (단독 병합 시 릴리스 PR 미생성) | 미노출 |
 
+- `change`: Conventional Commits 표준 외 조직 추가 접두어, 버그 아닌 기존 기능 사양·동작 변경 (CHANGELOG "변경 사항")
+  - 버그 수정과 구분 목적, 하위 호환 깨지면 `change!:` 로 MAJOR
 - 버전 직접 지정: 커밋 본문에 `Release-As: X.Y.Z` footer 추가 (CHANGELOG 노출 접두어 커밋에 기재)
   - `docs`·`chore` 등 미노출 접두어 커밋만 있으면 CHANGELOG 비어 릴리스 PR 미생성 → 지정 버전 반영 안 됨
 - 문서가 배포물에 포함되는 프로젝트(패키지에 README 포함 등): `docs` 항목의 `hidden` 제거 고려
@@ -162,11 +164,11 @@ updates:
 | `release-type` | `<프로젝트 유형>` | 버전 갱신 대상 파일 결정 (필수, [release-type 선택](#release-type-선택) 참고) |
 | `package-name` | `<프로젝트 명>` | 릴리스 PR, CHANGELOG에 표시되는 이름 |
 | `changelog-path` | `CHANGELOG.md` | CHANGELOG 파일 경로 |
-| `changelog-sections` | 11개 접두어 | 접두어별 CHANGELOG 제목(한국어), `hidden: true` 시 CHANGELOG 미노출, 해당 접두어만 병합 시 릴리스 PR 미생성 (노출 접두어와 함께 병합 시 릴리스에 포함) |
+| `changelog-sections` | 12개 접두어 | 접두어별 CHANGELOG 제목(한국어), `hidden: true` 시 CHANGELOG 미노출, 해당 접두어만 병합 시 릴리스 PR 미생성 (노출 접두어와 함께 병합 시 릴리스에 포함) |
 | `initial-version` | (미지정) | 첫 릴리스 버전, 미지정 시 `1.0.0` (`python` 유형은 무시하고 `0.1.0` 고정 → [release-type 선택](#release-type-선택) 참고) |
 | `bootstrap-sha` | (미지정) | 첫 릴리스 PR의 커밋 수집 시작점 |
 
-- 샘플에 없는 접두어(예: `change`) 사용 시 `changelog-sections`에 항목 추가
+- 샘플에 없는 접두어 사용 시 `changelog-sections`에 항목 추가
 - JSON 파일 특성상 주석 불가 → 설정 의도는 workflow 주석 또는 프로젝트 README에 기재
 - 전체 항목: [config.json 스키마](https://github.com/googleapis/release-please/blob/main/schemas/config.json), [manifest-releaser 문서](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md)
 
