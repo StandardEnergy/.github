@@ -7,7 +7,8 @@ AI 코딩 에이전트 공통 작업 지침
   - 조직 `.github` 저장소의 AGENTS.md는 다른 저장소에 자동 적용되지 않음
   - 원본: https://github.com/StandardEnergy/.github/blob/main/AGENTS.md
   - 변경 시 원본 먼저 수정 후 각 저장소에 반영
-  - Claude Code 사용 시 저장소 루트 `CLAUDE.md`에 `@AGENTS.md` 한 줄 추가
+  - Claude Code도 AGENTS.md 직접 읽음, 별도 `CLAUDE.md` 불필요
+    - Claude 전용 지침 필요 시에만 `CLAUDE.md` 추가, 첫 줄에 `@AGENTS.md` 포함
   - 저장소별 추가 지침은 본 파일 내용 아래에 별도 섹션으로 작성
 
 ## 용어 정의
