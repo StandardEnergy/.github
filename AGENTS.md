@@ -69,8 +69,8 @@ Common working guidelines for AI coding agents
   - e.g. `gh issue create --type Bug`, `gh issue edit <issue number> --type Feature`
 - When creating via CLI, use the title prefix and section structure of the template matching the issue type as is
   - Templates are not applied with `--body`/`--body-file`; compose the body directly
-  - e.g. Bug → bug report template (`[Bug]: ` prefix, sections 개요·재현 방법·기대 결과·실제 결과·영향도·환경 정보)
-  - Bugs with a decided solution also use the bug report structure instead of the feature request structure (문제/배경·제안하는 해결 방법); put the solution as a separate item at the end of the body
+  - e.g. Bug -> bug report template (`[Bug]: ` prefix, sections 개요, 재현 방법, 기대 결과, 실제 결과, 영향도, 환경 정보)
+  - Bugs with a decided solution also use the bug report structure instead of the feature request structure (문제/배경, 제안하는 해결 방법); put the solution as a separate item at the end of the body
 
 ### Creating PRs
 
@@ -143,9 +143,13 @@ gh pr ready <PR number> --undo                     # back to draft
   - If no suitable substitute exists, add a short explanation
 - Use standardized terms for technical terms instead of awkward literal translations
   - Check Korean editions of official docs, national/industry standard glossaries, etc.
-  - e.g. race condition → 경쟁 상태 (경주 조건 X), idempotent → 멱등 (같은 결과를 내는 X)
+  - e.g. race condition -> 경쟁 상태 (경주 조건 X), idempotent -> 멱등 (같은 결과를 내는 X)
   - Use the transliterated loanword where commonly used in the industry (e.g. 커밋, 브랜치, 리팩터링)
 - Avoid italics (hurts Korean readability)
+- Avoid Unicode symbols in text; use ASCII characters as much as possible
+  - Applies to all written text: documents, code comments, commits, issues, PRs
+  - e.g. arrow `→` -> `->`, middle dot `·` -> `, ` or `/`, em dash `—` -> `-`, curly quotes -> straight quotes
+  - Hangul and other natural-language letters excepted
 - When Windows PowerShell and Linux Bash commands differ, write separate examples
 
 Separate example format
